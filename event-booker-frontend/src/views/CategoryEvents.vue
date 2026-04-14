@@ -27,9 +27,7 @@ async function load(p = 1) {
   loading.value = true
   const id = Number(route.params.id)
   try {
-    // events in kategoriji (paged)
     page.value = await get(`/events/category-filter/${id}`, { params: { page: p, size: 10 } })
-    // fetch category meta (if you have a single-category endpoint, use it; else filter from list)
     const cats = await get('/categories')
     category.value = cats.find(c => c.id === id) ?? null
   } finally { loading.value = false }

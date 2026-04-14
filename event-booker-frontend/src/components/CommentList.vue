@@ -8,7 +8,7 @@
     </form>
     <ul>
       <li v-for="c in comments" :key="c.id">
-        <b>{{ c.author }}</b> — {{ c.text }}
+        <b>{{ c.author }}</b>: {{ c.text }}  ({{ c.creation_date }})
         <button @click="react(c.id, +1)">👍</button>
         <button @click="react(c.id, -1)">👎</button>
         ({{ c.like_count }})

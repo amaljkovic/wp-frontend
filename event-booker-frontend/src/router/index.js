@@ -40,8 +40,10 @@ router.beforeEach(async (to) => {
   const needsAuth = to.matched.some(r => r.meta?.requiresAuth)
   const adminOnly = to.matched.some(r => r.meta?.adminOnly)
 
-  if (auth.user === null && needsAuth) { try { await auth.me() } catch {} }
-
+  if (auth.user === null && to.meta?.requiresAuth) {
+    await auth.me().catch(()=>{})
+    if (!auth.user) return '/login'
+  }
   if (needsAuth && !auth.user)
     return { path:'/login', query:{ redirect: to.fullPath } }
 

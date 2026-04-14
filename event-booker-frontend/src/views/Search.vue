@@ -60,7 +60,7 @@ watch(
 <style scoped>
 .two-col{
   display: grid;
-  grid-template-columns: minmax(0,1fr) 320px; /* main on the LEFT, sidebar on the RIGHT */
+  grid-template-columns: minmax(0,1fr) 320px; 
   gap: 24px;
   align-items: start;
 }

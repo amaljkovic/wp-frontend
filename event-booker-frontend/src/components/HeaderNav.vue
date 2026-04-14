@@ -11,7 +11,7 @@
     <div style="margin-left:auto; display:flex; gap:12px; align-items:center">
       <RouterLink v-if="auth.user" to="/ems/events">EMS</RouterLink>
       <span v-if="auth.user">Zdravo, {{ auth.user.name }}</span>
-      <button v-if="auth.user" @click="auth.logout()">Logout</button>
+      <RouterLink v-if="auth.user" @click="auth.logout()" to="/">Logout</RouterLink>
       <RouterLink v-else to="/login">Prijava</RouterLink>
     </div>
   </header>

@@ -1,0 +1,73 @@
+# --- OS cruft ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- JetBrains / IntelliJ ---
+.idea/
+*.iml
+out/
+
+# --- Java / Maven ---
+target/
+*.class
+*.log
+# Maven release/versions plugin leftovers
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.buildNumber
+.mvn/timing.properties
+# Keep wrapper scripts & props; DO NOT ignore the jar if you use it
+# !.mvn/wrapper/maven-wrapper.properties
+# !.mvn/wrapper/maven-wrapper.jar
+
+# --- Node / Vite (anywhere in the repo) ---
+**/node_modules/
+**/dist/
+**/.vite/
+**/.cache/
+**/coverage/
+**/.eslintcache
+
+# --- VS Code (optional to share) ---
+.vscode/
+
+# --- Env / secrets (commit only .example files) ---
+.env
+.env.*
+!.env.example
+**/*.local.*
+**/*-secret.*
+# If you keep local props in resources, don’t commit them:
+src/main/resources/*.local.properties
+src/main/resources/*.secret.properties
+
+# --- Logs & runtime artifacts ---
+logs/
+*.pid
+*.seed
+*.log.*
+
+# --- Uploads / generated files (if your app writes here) ---
+uploads/
+public/uploads/
+
+# --- DB dumps / local data ---
+*.sql
+*.sqlite
+db-data/
+mysql-data/
+docker-data/
+
+# Frontend (Vite)
+VITE_API_BASE=/api
+
+# Backend (read as env vars in Java or via your own config loader)
+DB_URL=jdbc:mysql://127.0.0.1:3306/event_booker?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+DB_USER=root
+DB_PASS=change_me
+COOKIE_SECRET=change_me

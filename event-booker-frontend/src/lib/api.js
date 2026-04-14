@@ -1,7 +1,7 @@
 import axios from 'axios'
 export const api = axios.create({
   baseURL: '/api',
-  withCredentials: true, // session + visitor cookie
+  withCredentials: true,
 })
 export const get  = (u,c) => api.get(u,c).then(r => r.data)
 export const post = (u,d,c) => api.post(u,d,c).then(r => r.data)

@@ -3,7 +3,6 @@
     <input v-model="m.title" placeholder="Naslov" required />
     <textarea v-model="m.description" placeholder="Opis" required />
     <input v-model="m.location" placeholder="Lokacija" required />
-    <!-- Use date if your backend expects DATE, not DATETIME -->
     <input type="date" v-model="m.event_date" required />
 
     <select v-model.number="m.category_id" required>
@@ -25,8 +24,8 @@
 import { ref, watch, computed } from 'vue'
 
 const props = defineProps({
-  value: { type: Object, default: null },                 // matches parent :value="editing"
-  categories: { type: Array, default: () => [] }          // matches parent :categories="cats"
+  value: { type: Object, default: null },               
+  categories: { type: Array, default: () => [] }          
 })
 const emit = defineEmits(['save','cancel'])
 
@@ -35,19 +34,17 @@ const empty = () => ({
   title: '',
   description: '',
   location: '',
-  event_date: '',        // yyyy-mm-dd
-  category_id: null,     // number
+  event_date: '',        
+  category_id: null,     
   max_capacity: 0,
-  tags: []               // array<string>
+  tags: []              
 })
 const m = ref(empty())
 
-// edit mode: hydrate from prop
 watch(() => props.value, (v) => {
   m.value = Object.assign(empty(), v || {})
 }, { immediate: true })
 
-// tags as one input
 const tagsRaw = computed({
   get: () => (m.value.tags?.join(', ') ?? ''),
   set: (txt) => {

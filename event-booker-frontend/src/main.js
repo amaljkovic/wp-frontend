@@ -9,7 +9,6 @@ const pinia = createPinia()
 app.use(pinia)
 app.use(router)
 
-// Rehydrate user before mount
 router.isReady().then(async () => {
   const auth = useAuth(pinia)
   if (auth.user === null) { try { await auth.me() } catch {} }

@@ -63,13 +63,12 @@ const form = ref({
   email: '',
   password: '',
   passwordConfirm: '',
-  role: false,   // false=creator, true=admin
+  role: false,  
   active: true
 })
 function reset(){ form.value = { id:null, name:'', last_name:'', email:'', password:'', passwordConfirm:'', role:false, active:true } }
 
 async function load(p=1){
-  // expects PageDto<User>; adjust if your /users is not paginated
   page.value = await get('/users', { params: { page:p, size:10 } })
 }
 function go(p){ router.push({ query:{ page:p } }) }
@@ -80,7 +79,7 @@ async function save(){
     if (form.value.password !== form.value.passwordConfirm) { alert('Lozinke se ne poklapaju'); return }
     const dto = { ...form.value }
     delete dto.passwordConfirm
-    await post('/users', dto)         // backend should hash password
+    await post('/users', dto)        
   } else {
     const dto = { ...form.value }
     delete dto.password
